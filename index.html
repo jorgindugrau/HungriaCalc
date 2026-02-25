@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hungria – Calculadora de Lavagem</title>
+
+  <style>
+    :root{
+      --red:#8e0b0f;
+      --gold:#d7b46a;
+      --white:#f3f3f3;
+      --muted:rgba(243,243,243,.75);
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      min-height:100vh;
+
+      background:
+        radial-gradient(1400px 700px at 25% 0%, rgba(142,11,15,.45), transparent 60%),
+        radial-gradient(1400px 700px at 85% 0%, rgba(215,180,106,.25), transparent 60%),
+        linear-gradient(180deg, #050505 0%, #0a0a0a 50%, #050505 100%);
+
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      background-size: cover;
+
+      color:var(--white);
+      padding:22px;
+    }
+
+    .wrap{max-width:980px;margin:0 auto}
+
+    /* TOPO */
+    .top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-bottom:18px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .logo{
+      width:58px;
+      height:58px;
+      border-radius:16px;
+      overflow:hidden;
+      border:1px solid rgba(215,180,106,.35);
+      box-shadow:0 0 22px rgba(142,11,15,.35);
+      background:#000;
+      flex:0 0 auto;
+    }
+
+    .logo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .title h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing:.6px;
+    }
+
+    .title span{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .chips{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .chip{
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(0,0,0,.65);
+      border:1px solid rgba(215,180,106,.25);
+      font-weight:800;
+      color:var(--gold);
+    }
+
+    /* LAYOUT */
+    .grid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:16px;
+    }
+
+    .card{
+      background:rgba(10,10,10,.88);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:0 0 30px rgba(0,0,0,.55);
+    }
+
+    .card h2{
+      margin:0 0 14px;
+      font-size:15px;
+      letter-spacing:.8px;
+      text-transform:uppercase;
+    }
+
+    label{
+      display:block;
+      margin-bottom:6px;
+      font-weight:700;
+    }
+
+    select,input{
+      width:100%;
+      padding:12px;
+      border-radius:14px;
+      border:1px solid rgba(215,180,106,.18);
+      background:#070707;
+      color:#fff;
+      font-size:14px;
+    }
+
+    input:focus,select:focus{
+      outline:none;
+      border-color:var(--gold);
+      box-shadow:0 0 0 2px rgba(215,180,106,.15);
+    }
+
+    .help{
+      font-size:12.5px;
+      color:var(--muted);
+      margin-top:6px;
+    }
+
+    .btn{
+      margin-top:14px;
+      width:100%;
+      padding:12px;
+      border-radius:14px;
+      border:1px solid rgba(215,180,106,.25);
+      background:#0a0a0a;
+      color:#fff;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .btn:hover{
+      border-color:var(--gold);
+    }
+
+    /* RESULTADO */
+    .stat{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:14px;
+      border-radius:14px;
+      background:#070707;
+      border:1px solid rgba(255,255,255,.08);
+      margin-bottom:10px;
+    }
+
+    .stat small{
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .stat strong{
+      font-size:22px;
+      color:var(--gold);
+    }
+
+    @media(max-width:860px){
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="logo">
+          <img src="https://i.imgur.com/XiX5mDU.png" alt="Hungria">
+        </div>
+        <div class="title">
+          <h1>Hungria – Calculadora de Lavagem</h1>
+          <span>Sem parceria: 30% • Com parceria: 20%</span>
+        </div>
+      </div>
+
+      <div class="chips">
+        <div class="chip" id="chipModo">Sem parceria</div>
+        <div class="chip" id="chipTaxa">30%</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- ENTRADA -->
+      <div class="card">
+        <h2>Entrada</h2>
+
+        <label>Modo</label>
+        <select id="modo">
+          <option value="sem">Sem parceria (30%)</option>
+          <option value="com">Com parceria (20%)</option>
+        </select>
+
+        <label style="margin-top:14px">Valor a lavar</label>
+        <input id="valor" type="number" min="0" value="0">
+        <div class="help">Informe apenas números. O cálculo é automático.</div>
+
+        <button class="btn" id="clearBtn">Limpar</button>
+      </div>
+
+      <!-- RESULTADO -->
+      <div class="card">
+        <h2>Resultado</h2>
+
+        <div class="stat">
+          <div>
+            <small>Taxa aplicada</small>
+          </div>
+          <strong id="taxaOut">30%</strong>
+        </div>
+
+        <div class="stat">
+          <div>
+            <small>Comissão da facção</small>
+          </div>
+          <strong id="cobraOut">R$ 0</strong>
+        </div>
+
+        <div class="stat">
+          <div>
+            <small>Valor líquido ao cliente</small>
+          </div>
+          <strong id="recebeOut">R$ 0</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modoEl = document.getElementById("modo");
+    const valorEl = document.getElementById("valor");
+
+    const chipModo = document.getElementById("chipModo");
+    const chipTaxa = document.getElementById("chipTaxa");
+
+    const taxaOut = document.getElementById("taxaOut");
+    const cobraOut = document.getElementById("cobraOut");
+    const recebeOut = document.getElementById("recebeOut");
+
+    function fmt(n){
+      return "R$ " + Math.floor(n).toLocaleString("pt-BR");
+    }
+
+    function calc(){
+      const taxa = modoEl.value === "com" ? 0.20 : 0.30;
+      const taxaPct = Math.round(taxa * 100) + "%";
+      const valor = Math.max(0, Number(valorEl.value) || 0);
+
+      const cobra = valor * taxa;
+      const recebe = valor - cobra;
+
+      chipModo.textContent = modoEl.value === "com" ? "Com parceria" : "Sem parceria";
+      chipTaxa.textContent = taxaPct;
+
+      taxaOut.textContent = taxaPct;
+      cobraOut.textContent = fmt(cobra);
+      recebeOut.textContent = fmt(recebe);
+    }
+
+    document.getElementById("clearBtn").onclick = () => {
+      valorEl.value = 0;
+      modoEl.value = "sem";
+      calc();
+    };
+
+    modoEl.onchange = calc;
+    valorEl.oninput = calc;
+
+    calc();
+  </script>
+</body>
+</html>
